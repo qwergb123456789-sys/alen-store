@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALÉN | سادگی، امضای توست</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+ --ivory:#F5F2EC;
+ --sand:#DED7CB;
+ --dark:#292927;
+ --olive:#858777;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vazirmatn',sans-serif;background:var(--ivory);color:var(--dark)}
+button{font-family:inherit;cursor:pointer}
+img{display:block}
+.hidden{display:none!important}
+
+/* HEADER */
+
+header{
+ height:70px;padding:0 6%;
+ display:flex;justify-content:space-between;align-items:center;
+ position:sticky;top:0;z-index:20;
+ background:var(--ivory);border-bottom:1px solid #e5e0d7;
+}
+.logo{font: bold 31px Georgia,serif;letter-spacing:5px;direction:ltr}
+.header-actions{display:flex;gap:22px;align-items:center}
+.icon-btn{background:none;border:0;position:relative;display:grid;place-items:center}
+.icon-btn svg{width:26px;height:26px;fill:none;stroke:var(--dark);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#cartCount{
+ position:absolute;top:-8px;right:-9px;
+ background:var(--olive);color:white;min-width:18px;height:18px;
+ border-radius:20px;font-size:10px;display:grid;place-items:center;padding:0 4px;
+}
+
+/* HOME */
+
+#home{padding:45px 5% 90px}
+.home-heading{text-align:center;margin-bottom:40px}
+.home-heading h1{font-size:29px;margin-bottom:12px}
+.home-heading p{color:#888;font-size:13px}
+.categories{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;max-width:1100px;margin:auto;
+}
+.category{aspect-ratio:1/1;position:relative;overflow:hidden;background:var(--sand);cursor:pointer}
+.category img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category:hover img{transform:scale(1.05)}
+.category span{
+ position:absolute;right:14px;bottom:14px;
+ background:var(--ivory);padding:9px 18px;font-size:14px;
+}
+.category:last-child{grid-column:1/3;width:50%;justify-self:center}
+
+/* CATEGORY */
+
+.page{display:none;min-height:80vh;padding:35px 6% 80px}
+.page.active{display:block}
+.page-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.back-btn{background:none;border:0;color:#777;font-size:13px}
+.page-title{text-align:center;margin:35px 0}
+.page-title small{color:var(--olive);letter-spacing:3px;font-size:11px}
+.page-title h1{font-size:28px;margin:12px 0}
+.page-title p{font-size:13px;color:#888}
+.product-count{font-size:12px;color:var(--olive);margin-bottom:20px}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 18px}
+.product{min-width:0}
+.product-image{aspect-ratio:3/4;background:var(--sand);overflow:hidden;cursor:pointer;position:relative}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product-image:hover img{transform:scale(1.04)}
+.image-hint{position:absolute;bottom:10px;left:10px;background:#292927b8;color:white;padding:6px 10px;font-size:10px}
+.product-info{padding:13px 2px}
+.product-info h3{font-size:14px;font-weight:600}
+.product-info p{font-size:12px;color:#888;margin-top:6px}
+.price{font-weight:700;font-size:14px;margin-top:10px}
+
+/* QUANTITY */
+
+.quantity-control{
+ display:flex;direction:ltr;align-items:center;width:120px;height:39px;
+ background:white;border:1px solid #d5cec2;border-radius:6px;overflow:hidden;
+}
+.quantity-control button{width:39px;height:100%;border:0;background:#e9e4da;font-size:21px;color:var(--dark)}
+.quantity-control button:disabled{opacity:.35;cursor:not-allowed}
+.quantity-control span{flex:1;text-align:center;font-size:14px;font-weight:700}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}
+.product-status{font-size:10px;color:var(--olive)}
+
+/* PRODUCT DETAIL */
+
+#detailPage{
+ display:none;position:fixed;inset:0;z-index:30;
+ overflow-y:auto;background:var(--ivory);
+}
+#detailPage.active{display:block}
+.detail-header{
+ height:65px;padding:0 5%;display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;background:var(--ivory);
+ border-bottom:1px solid #e5e0d7;z-index:3;
+}
+.detail-container{
+ max-width:1100px;margin:35px auto;padding:0 22px;
+ display:grid;grid-template-columns:1.1fr .9fr;gap:50px;
+}
+.main-photo{aspect-ratio:3/4;background:var(--sand)}
+.main-photo img{width:100%;height:100%;object-fit:cover}
+.thumbnails{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.thumbnail{aspect-ratio:1;border:2px solid transparent;overflow:hidden;cursor:pointer}
+.thumbnail.active{border-color:var(--olive)}
+.thumbnail img{width:100%;height:100%;object-fit:cover}
+.detail-info{padding:15px 0}
+.detail-category{font-size:12px;color:var(--olive)}
+.detail-info h1{font-size:26px;margin:15px 0}
+.detail-price{font-size:20px;font-weight:700;margin:20px 0}
+.detail-description{font-size:13px;line-height:2.5;color:#777;margin:20px 0}
+.detail-quantity{display:flex;align-items:center;gap:18px;margin:25px 0}
+.detail-add{width:100%;background:var(--dark);color:white;border:0;padding:16px;font-size:14px}
+.detail-add:hover{background:var(--olive)}
+.detail-back{width:100%;margin-top:12px;padding:13px;background:none;border:1px solid #aaa}
+
+/* CART */
+
+#overlay{display:none;position:fixed;inset:0;background:#0006;z-index:45}
+#overlay.show{display:block}
+#cartPanel{
+ position:fixed;top:0;left:-420px;width:min(390px,92%);height:100vh;
+ background:var(--ivory);z-index:50;padding:25px;transition:.3s;overflow:auto;
+}
+#cartPanel.open{left:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #ddd;margin-bottom:20px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #ddd;font-size:13px}
+.cart-item small{display:block;color:#888;margin-top:6px}
+.cart-item button{border:0;background:none;color:#a33}
+.cart-total{padding:20px 0;margin:20px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;font-weight:700}
+.empty-cart{text-align:center;color:#888;padding:40px 10px}
+.cart-note{font-size:12px;color:#888;line-height:2}
+
+/* FOOTER */
+
+footer{background:var(--dark);color:white;padding:40px 7% 25px}
+.footer-top{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-logo{font:bold 32px Georgia;letter-spacing:5px}
+footer p{color:#ccc;font-size:12px;line-height:2.5;margin-top:10px}
+.footer-bottom{text-align:center;color:#aaa;font-size:11px;border-top:1px solid #555;margin-top:30px;padding-top:20px}
+
+@media(max-width:700px){
+ header{height:65px}
+ .logo{font-size:27px}
+ #home{padding:35px 5% 65px}
+ .categories{gap:13px}
+ .category span{right:10px;bottom:10px;padding:8px 14px;font-size:13px}
+ .page{padding:25px 5% 60px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}
+ .product-info h3{font-size:13px}
+ .product-bottom{flex-direction:column;align-items:stretch}
+ .quantity-control{width:100%}
+ .product-status{text-align:center}
+ .detail-container{display:block;margin:20px auto;padding:0 15px}
+ .detail-info{padding:20px 5px}
+ .detail-info h1{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ALÉN</div>
+ <div class="header-actions">
+  <button class="icon-btn" id="homeBtn" aria-label="خانه">
+   <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg>
+  </button>
+  <button class="icon-btn" id="cartBtn" aria-label="سبد خرید">
+   <svg viewBox="0 0 24 24"><path d="M5 8h14l1.2 13H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+   <span id="cartCount">۰</span>
+  </button>
+ </div>
+</header>
+
+<!-- HOME -->
+
+<main id="home">
+ <div class="home-heading">
+  <h1>دنیای استایل تو</h1>
+  <p>انتخابی ساده، ماندگار و متفاوت</p>
+ </div>
+
+ <div class="categories">
+
+  <div class="category" data-category="پیراهن">
+   <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700" alt="پیراهن">
+   <span>پیراهن</span>
+  </div>
+
+  <div class="category" data-category="تیشرت">
+   <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700" alt="تیشرت">
+   <span>تیشرت</span>
+  </div>
+
+  <div class="category" data-category="شلوار">
+   <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=700" alt="شلوار کلاسیک">
+   <span>شلوار</span>
+  </div>
+
+  <div class="category" data-category="اکسسوری">
+   <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="اکسسوری">
+   <span>اکسسوری</span>
+  </div>
+
+  <div class="category" data-category="کفش">
+   <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=700" alt="کفش چرمی کلاسیک">
+   <span>کفش</span>
+  </div>
+
+ </div>
+</main>
+
+<!-- CATEGORY PAGE -->
+
+<section class="page" id="categoryPage">
+ <div class="page-top">
+  <button class="back-btn" id="backHome">← بازگشت به صفحه اصلی</button>
+  <span class="logo" style="font-size:22px">ALÉN</span>
+ </div>
+
+ <div class="page-title">
+  <small>ALÉN COLLECTION</small>
+  <h1 id="categoryTitle"></h1>
+  <p>انتخابی ساده، ماندگار و متفاوت</p>
+ </div>
+
+ <div class="product-count" id="productCount"></div>
+ <div class="products" id="productList"></div>
+</section>
+
+<!-- PRODUCT DETAIL -->
+
+<div id="detailPage">
+ <div class="detail-header">
+  <button class="back-btn" id="backCategory">← بازگشت</button>
+  <div class="logo">ALÉN</div>
+  <button class="icon-btn" id="detailCartBtn">
+   <svg viewBox="0 0 24 24"><path d="M5 8h14l1.2 13H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+   <span id="detailCartCount">۰</span>
+  </button>
+ </div>
+
+ <div class="detail-container">
+  <div>
+   <div class="main-photo"><img id="detailMainImage" src="" alt=""></div>
+   <div class="thumbnails" id="thumbnails"></div>
+  </div>
+
+  <div class="detail-info">
+   <div class="detail-category" id="detailCategory"></div>
+   <h1 id="detailName"></h1>
+   <div class="detail-price" id="detailPrice"></div>
+   <div class="detail-description" id="detailDescription">
+    طراحی مینیمال، کیفیت و راحتی در کنار هم. انتخابی مناسب برای استایل روزمره و خاص تو.
+   </div>
+
+   <div>تعداد محصول</div>
+   <div class="detail-quantity">
+    <div class="quantity-control">
+     <button id="detailMinus">−</button>
+     <span id="detailQty">۰</span>
+     <button id="detailPlus">+</button>
+    </div>
+   </div>
+
+   <button class="detail-add" id="detailAdd">افزودن به سبد خرید</button>
+   <button class="detail-back" id="continueShopping">ادامه خرید</button>
+  </div>
+ </div>
+</div>
+
+<!-- CART -->
+
+<div id="overlay"></div>
+<aside id="cartPanel">
+ <div class="cart-head">
+  <h3>سبد خرید</h3>
+  <button class="icon-btn" id="closeCart">✕</button>
+ </div>
+ <div id="cartItems"></div>
+ <div class="cart-total" id="cartTotal">مجموع: ۰ تومان</div>
+ <p class="cart-note">این فروشگاه نسخه آزمایشی است و پرداخت واقعی ندارد.</p>
+</aside>
+
+<footer>
+ <div class="footer-top">
+  <div>
+   <div class="footer-logo">ALÉN</div>
+   <p>سادگی، امضای توست.</p>
+  </div>
+  <div>
+   <strong>دسترسی سریع</strong>
+   <p><a href="#" id="footerHome">صفحه اصلی</a></p>
+  </div>
+  <div>
+   <strong>ارتباط با ما</strong>
+   <p>اطلاعات تماس به‌زودی اضافه می‌شود.</p>
+  </div>
+ </div>
+ <div class="footer-bottom">© تمامی حقوق برای ALÉN محفوظ است.</div>
+</footer>
+
+<script>
+"use strict";
+
+/* PRODUCT DATA */
+
+const products = [
+ {id:1,name:"پیراهن لینن کرم",category:"پیراهن",price:1850000,images:[
+ "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=900",
+ "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=900"
+ ]},
+ {id:2,name:"پیراهن زیتونی کلاسیک",category:"پیراهن",price:1950000,images:[
+ "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=900",
+ "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=900"
+ ]},
+ {id:3,name:"پیراهن سفید رسمی",category:"پیراهن",price:1750000,images:[
+ "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=900"
+ ]},
+
+ {id:4,name:"تیشرت مینیمال سفید",category:"تیشرت",price:890000,images:[
+ "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900",
+ "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=900"
+ ]},
+ {id:5,name:"تیشرت بژ روزمره",category:"تیشرت",price:950000,images:[
+ "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=900"
+ ]},
+ {id:6,name:"تیشرت مشکی کلاسیک",category:"تیشرت",price:990000,images:[
+ "https://images.unsplash.com/photo-1527719327859-c6ce80353573?w=900"
+ ]},
+
+ /* CLASSIC TROUSERS */
+ {id:7,name:"شلوار پارچه‌ای ذغالی",category:"شلوار",price:1650000,images:[
+ "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=900",
+ "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900"
+ ]},
+ {id:8,name:"شلوار راسته مشکی",category:"شلوار",price:1750000,images:[
+ "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900",
+ "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=900"
+ ]},
+ {id:9,name:"شلوار کلاسیک کرم",category:"شلوار",price:1850000,images:[
+ "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=900"
+ ]},
+
+ {id:10,name:"ساعت مینیمال",category:"اکسسوری",price:2450000,images:[
+ "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"
+ ]},
+ {id:11,name:"ساعت کلاسیک",category:"اکسسوری",price:2850000,images:[
+ "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=900"
+ ]},
+
+ /* CLASSIC & MINIMAL SHOES */
+ {id:12,name:"کفش چرمی کلاسیک مشکی",category:"کفش",price:3650000,images:[
+ "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=900",
+ "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=900"
+ ]},
+ {id:13,name:"لوفر مینیمال قهوه‌ای",category:"کفش",price:3950000,images:[
+ "https://images.unsplash.com/photo-1531310197839-ccf54634509e?w=900",
+ "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=900"
+ ]},
+ {id:14,name:"کفش رسمی چرم قهوه‌ای",category:"کفش",price:4250000,images:[
+ "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=900",
+ "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=900"
+ ]}
+];
+
+let cart=[];
+let currentCategory="";
+let currentProduct=null;
+let currentImageIndex=0;
+
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString("fa-IR")+" تومان";
+const fa=n=>n.toLocaleString("fa-IR");
+
+/* HOME */
+
+function showHome(){
+ $("home").style.display="block";
+ $("categoryPage").classList.remove("active");
+ $("detailPage").classList.remove("active");
+ document.body.style.overflow="";
+ currentProduct=null;
+ window.scrollTo(0,0);
+}
+
+/* OPEN CATEGORY */
+
+function openCategory(category){
+ currentCategory=category;
+ $("home").style.display="none";
+ $("detailPage").classList.remove("active");
+ $("categoryPage").classList.add("active");
+ $("categoryTitle").textContent=category;
+
+ const filtered=products.filter(p=>p.category===category);
+
+ $("productCount").textContent=
+ fa(filtered.length)+" محصول در این مجموعه";
+
+ renderProducts(filtered);
+ document.body.style.overflow="";
+ window.scrollTo(0,0);
+}
+
+/* QUANTITY */
+
+function getQty(id){
+ const item=cart.find(p=>p.id===id);
+ return item ? item.qty : 0;
+}
+
+function changeQty(id,amount){
+ const item=cart.find(p=>p.id===id);
+
+ if(item){
+  item.qty+=amount;
+  if(item.qty<=0) cart=cart.filter(p=>p.id!==id);
+ }else if(amount>0){
+  const product=products.find(p=>p.id===id);
+  if(product) cart.push({...product,qty:1});
+ }
+
+ renderCart();
+
+ if($("categoryPage").classList.contains("active")){
+  renderProducts(products.filter(p=>p.category===currentCategory));
+ }
+
+ if(currentProduct && currentProduct.id===id){
+  updateDetailQty();
+ }
+}
+
+/* RENDER PRODUCTS */
+
+function renderProducts(items){
+ $("productList").innerHTML=items.map(p=>{
+  const qty=getQty(p.id);
+
+  return `
+   <article class="product">
+    <div class="product-image" data-product="${p.id}">
+     <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+     <span class="image-hint">مشاهده محصول</span>
+    </div>
+    <div class="product-info">
+     <h3>${p.name}</h3>
+     <p>${p.category}</p>
+     <div class="price">${money(p.price)}</div>
+     <div class="product-bottom">
+      <div class="quantity-control">
+       <button data-qty="${p.id}" data-change="-1" ${qty===0?"disabled":""}>−</button>
+       <span>${fa(qty)}</span>
+       <button data-qty="${p.id}" data-change="1">+</button>
+      </div>
+      <span class="product-status">${qty>0?"در سبد خرید":"انتخاب تعداد"}</span>
+     </div>
+    </div>
+   </article>`;
+ }).join("");
+}
+
+/* DETAIL */
+
+function openDetail(id){
+ currentProduct=products.find(p=>p.id===id);
+ if(!currentProduct)return;
+
+ currentImageIndex=0;
+ $("categoryPage").classList.remove("active");
+ $("detailPage").classList.add("active");
+
+ $("detailName").textContent=currentProduct.name;
+ $("detailCategory").textContent=currentProduct.category;
+ $("detailPrice").textContent=money(currentProduct.price);
+
+ renderGallery();
+ updateDetailQty();
+
+ document.body.style.overflow="hidden";
+ $("detailPage").scrollTop=0;
+}
+
+function renderGallery(){
+ $("detailMainImage").src=currentProduct.images[currentImageIndex];
+ $("thumbnails").innerHTML=currentProduct.images.map((img,i)=>`
+  <div class="thumbnail ${i===currentImageIndex?"active":""}" data-image="${i}">
+   <img src="${img}" alt="تصویر ${i+1}" loading="lazy">
+  </div>
+ `).join("");
+}
+
+function updateDetailQty(){
+ const qty=getQty(currentProduct.id);
+ $("detailQty").textContent=fa(qty);
+ $("detailMinus").disabled=qty===0;
+}
+
+function closeDetail(){
+ $("detailPage").classList.remove("active");
+ $("categoryPage").classList.add("active");
+ document.body.style.overflow="";
+ currentProduct=null;
+}
+
+function changeDetailQty(amount){
+ changeQty(currentProduct.id,amount);
+}
+
+function addDetailToCart(){
+ if(getQty(currentProduct.id)===0){
+  changeQty(currentProduct.id,1);
+ }
+ updateDetailQty();
+}
+
+/* CART */
+
+function renderCart(){
+ const count=cart.reduce((s,p)=>s+p.qty,0);
+ $("cartCount").textContent=fa(count);
+ $("detailCartCount").textContent=fa(count);
+
+ if(cart.length===0){
+  $("cartItems").innerHTML='<div class="empty-cart">سبد خرید شما خالی است.</div>';
+ }else{
+  $("cartItems").innerHTML=cart.map(p=>`
+   <div class="cart-item">
+    <div>
+     <strong>${p.name}</strong>
+     <small>${fa(p.qty)} عدد × ${money(p.price)}</small>
+    </div>
+    <div>
+     <strong>${money(p.price*p.qty)}</strong>
+     <button data-remove="${p.id}">حذف</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ $("cartTotal").textContent="مجموع: "+money(total);
+}
+
+function toggleCart(){
+ const opening=!$("cartPanel").classList.contains("open");
+ $("cartPanel").classList.toggle("open",opening);
+ $("overlay").classList.toggle("show",opening);
+}
+
+/* EVENT LISTENERS */
+
+document.querySelectorAll(".category").forEach(el=>{
+ el.addEventListener("click",()=>{
+  openCategory(el.dataset.category);
+ });
+});
+
+$("productList").addEventListener("click",e=>{
+ const image=e.target.closest("[data-product]");
+ const quantity=e.target.closest("[data-qty]");
+
+ if(image){
+  openDetail(Number(image.dataset.product));
+  return;
+ }
+
+ if(quantity){
+  changeQty(
+   Number(quantity.dataset.qty),
+   Number(quantity.dataset.change)
+  );
+ }
+});
+
+$("thumbnails").addEventListener("click",e=>{
+ const thumb=e.target.closest("[data-image]");
+ if(thumb){
+  currentImageIndex=Number(thumb.dataset.image);
+  renderGallery();
+ }
+});
+
+$("detailMinus").addEventListener("click",()=>changeDetailQty(-1));
+$("detailPlus").addEventListener("click",()=>changeDetailQty(1));
+$("detailAdd").addEventListener("click",addDetailToCart);
+
+$("backHome").addEventListener("click",showHome);
+$("homeBtn").addEventListener("click",showHome);
+$("footerHome").addEventListener("click",e=>{
+ e.preventDefault();
+ showHome();
+});
+
+$("backCategory").addEventListener("click",closeDetail);
+$("continueShopping").addEventListener("click",closeDetail);
+
+$("cartBtn").addEventListener("click",toggleCart);
+$("detailCartBtn").addEventListener("click",toggleCart);
+$("closeCart").addEventListener("click",toggleCart);
+$("overlay").addEventListener("click",toggleCart);
+
+$("cartItems").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-remove]");
+  if(btn){
+    changeQty(
+      Number(btn.dataset.remove),
+      -getQty(Number(btn.dataset.remove))
+    );
+  }
+});
+
+renderCart();
+
+</script>
+</body>
+</html>
